@@ -1,0 +1,138 @@
+---
+title: Integrations Guide
+description: Learn how to connect Optimizely with third-party tools, partners, and your existing tech stack for seamless workflows.
+---
+
+## Overview
+
+Connect Optimizely to your favorite third-party tools and partners to streamline workflows and unlock powerful data flows. Optimizely supports native integrations with leading platforms like Salesforce, Google Analytics, and Segment, plus a vast partner network of over 900 organizations. Use custom APIs for tailored connections to any service. This guide walks you through popular options, partner overviews, and API setups.
+
+<Callout kind="tip">
+  Start with native integrations for quick setup, then explore custom APIs for advanced needs.
+</Callout>
+
+## Popular Third-Party Integrations
+
+Optimizely offers pre-built connectors for common tools. Choose from analytics, CRM, and marketing platforms to enhance your digital experiences.
+
+<Columns cols={3}>
+  <Card title="Google Analytics" icon="google" href="https://www.optimzely.com/integrations/google-analytics" target="_blank">
+    Track experiment performance and user events in real-time.
+  </Card>
+  <Card title="Salesforce" icon="database" href="https://www.optimzely.com/integrations/salesforce">
+    Sync customer data and personalization attributes seamlessly.
+  </Card>
+  <Card title="Segment" icon="activity" href="https://www.optimzely.com/integrations/segment">
+    Collect and route events across your entire stack.
+  </Card>
+</Columns>
+
+| Integration | Category | Key Benefit |
+|-------------|----------|-------------|
+| Google Analytics | Analytics | Real-time experiment tracking |
+| Salesforce | CRM | Personalized customer journeys |
+| Segment | CDP | Unified event routing |
+| Slack | Communication | Instant experiment notifications |
+
+## Partner Network Overview
+
+Optimizely's network includes 900+ partners worldwide. Browse certified technology and agency partners for expert support.
+
+<Tabs>
+  <Tab title="Technology Partners" icon="plug">
+    Certified platforms extend Optimizely capabilities.
+    
+    - Adobe Experience Manager: Content synchronization
+    - Marketo: Lead scoring integration
+    - Snowflake: Data warehouse exports
+  </Tab>
+  <Tab title="Agency Partners" icon="users">
+    Implementation experts for complex projects.
+    
+    - Accenture: Enterprise deployments
+    - Deloitte: Strategy consulting
+    - Partner logos and case studies available in the [partner directory](https://partners.optimzely.com).
+  </Tab>
+</Tabs>
+
+## Custom API Connections
+
+Build bespoke integrations using Optimizely's REST API. Authenticate with API tokens and send events or fetch experiment data.
+
+### Authentication Setup
+
+<Steps>
+  <Step title="Generate Token" icon="key">
+    Log in to your Optimizely dashboard. Navigate to **Settings > API Keys** and create a new token.
+  </Step>
+  <Step title="Configure Headers" icon="settings">
+    Add `Authorization: Bearer YOUR_API_TOKEN` to requests.
+  </Step>
+  <Step title="Test Connection" icon="check-circle">
+    Send a test request to verify access.
+  </Step>
+</Steps>
+
+### API Parameters
+
+<ParamField path="project_id" param-type="string" required="true">
+  Your Optimizely project identifier.
+</ParamField>
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Bearer token for authentication.
+</ParamField>
+
+<ParamField query="experiment_key" param-type="string" required="false">
+  Filter results by specific experiment.
+</ParamField>
+
+### Code Examples
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  const response = await fetch('https://api.optimizely.com/v2/projects/{project_id}/experiments', {
+    method: 'GET',
+    headers: {
+      'Authorization': 'Bearer YOUR_API_TOKEN',
+      'Content-Type': 'application/json'
+    }
+  });
+  const experiments = await response.json();
+  console.log(experiments);
+  ```
+  ```python
+  import requests
+
+  headers = {
+      'Authorization': 'Bearer YOUR_API_TOKEN',
+      'Content-Type': 'application/json'
+  }
+  response = requests.get(
+      'https://api.optimizely.com/v2/projects/{project_id}/experiments',
+      headers=headers
+  )
+  experiments = response.json()
+  print(experiments)
+  ```
+</CodeGroup>
+
+```mermaid
+sequenceDiagram
+    Client->>Optimizely API: GET /experiments (Bearer Token)
+    Optimizely API->>Database: Query experiments
+    Database->>Optimizely API: Results
+    Optimizely API->>Client: JSON response
+```
+
+<Callout kind="alert">
+  Store `YOUR_API_TOKEN` securely. Never commit it to version control.
+</Callout>
+
+<Expandable title="Advanced Webhook Setup" default-open="false">
+  Set up webhooks for real-time event delivery.
+  
+  1. Go to **Integrations > Webhooks**.
+  2. Add endpoint: `https://your-webhook-url.com/events`.
+  3. Select events: `experiment_started`, `user_enrolled`.
+</Expandable>

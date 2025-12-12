@@ -1,0 +1,106 @@
+---
+title: Introduction to Optimizely
+description: Discover Optimizely, the leading digital experience platform (DXP) that empowers businesses to create, optimize, and personalize digital experiences using AI-driven tools.
+---
+
+## Overview
+
+Optimizely serves as the leading digital experience platform (DXP) that helps you unlock your business's digital potential. With Optimizely One, their AI-accelerated operating system, you manage content, launch experiments, and deliver high-quality experiences at scale. You gain tools and insights to create and optimize digital experiences, enabling data-driven decisions and hyper-personalization.
+
+Optimizely supports over 9,000 brands globally, including giants like Salesforce, Uber, and Toyota. The company boasts a network of 900+ partners and 1,100+ employees worldwide.
+
+## Optimizely One
+
+Optimizely One integrates content management, experimentation, personalization, and commerce into a unified platform. You use its AI-powered features to accelerate workflows and boost performance.
+
+```mermaid
+graph TD
+    A[Content Creation] --> B[AI Optimization]
+    B --> C[Personalization]
+    C --> D[Experimentation]
+    D --> E[High-Quality Experiences]
+```
+
+<Callout kind="info">
+Optimizely One reduces time-to-value by automating routine tasks with AI, letting you focus on strategy.
+</Callout>
+
+## Key Benefits for Marketing Teams
+
+You benefit from faster content delivery, precise targeting, and measurable results. Explore benefits across use cases:
+
+<Tabs>
+  <Tab title="Content Management" icon="book-open">
+    Create and publish content seamlessly across channels.
+    
+    <CodeGroup tabs="JavaScript,Python">
+    ```javascript
+    import { OptimizelyClient } from '@optimizely/sdk';
+    
+    const client = OptimizelyClient.init({ sdkKey: 'YOUR_SDK_KEY' });
+    const user = client.createUserContext('user123', { browser: 'chrome' });
+    const decision = user.decide('content_variant');
+    console.log(decision.variationKey);
+    ```
+    ```python
+    from optimizely.sdk import Optimizely
+    
+    optimizely_client = Optimizely(sdk_key='YOUR_SDK_KEY')
+    decision = optimizely_client.activate('content_variant', 'user123')
+    print(decision.variation.variation_key)
+    ```
+    </CodeGroup>
+  </Tab>
+  <Tab title="Experimentation" icon="zap">
+    Run A/B tests and multivariate experiments effortlessly.
+  </Tab>
+  <Tab title="Personalization" icon="users">
+    Deliver tailored experiences based on user behavior.
+  </Tab>
+</Tabs>
+
+## Getting Started
+
+Follow these steps to integrate Optimizely into your stack:
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+    Create your account at [app.optimizely.com](https://app.optimizely.com).
+  </Step>
+  <Step title="Configure Project" icon="settings">
+    Set up your project and add your domain.
+  </Step>
+  <Step title="Install SDK" icon="download">
+    Choose your platform and install the SDK.
+    
+    <CodeGroup tabs="npm,yarn">
+    ```bash
+    npm install @optimizely/sdk
+    ```
+    ```bash
+    yarn add @optimizely/sdk
+    ```
+    </CodeGroup>
+  </Step>
+  <Step title="Launch Experiment" icon="rocket">
+    Build your first experiment and monitor results.
+  </Step>
+</Steps>
+
+## Global Reach and Partner Ecosystem
+
+<Columns cols={3}>
+  <Card title="9,000+ Brands" icon="users" href="/customers">
+    Join Salesforce, Uber, Toyota, and more who trust Optimizely.
+  </Card>
+  <Card title="900+ Partners" icon="globe" href="/partners">
+    Leverage certified partners for implementation and support.
+  </Card>
+  <Card title="1,100+ Employees" icon="briefcase" href="/careers">
+    Global team delivers enterprise-grade reliability.
+  </Card>
+</Columns>
+
+<Expandable title="Explore More Details" default-open="false">
+Optimizely's ecosystem spans EMEA, APAC, and Americas, ensuring localized support and compliance.
+</Expandable>

@@ -1,0 +1,109 @@
+---
+title: Quick Start Guide
+description: Get up and running with Optimizely quickly by setting up your account and launching your first content or experiment.
+---
+
+## Overview
+
+Optimizely empowers you to create personalized digital experiences through its AI-powered platform. Follow these steps to set up your account, configure your initial dashboard, and launch your first experiment. You complete the process in under 10 minutes.
+
+<Callout kind="tip">
+  Use a business email for your account to access full enterprise features and partner support.
+</Callout>
+
+## Create Your Optimizely Account
+
+Sign up for a free trial to start experimenting immediately.
+
+<Steps>
+  <Step title="Visit the Sign-Up Page" icon="globe">
+    Navigate to the [Optimizely sign-up page](https://www.optimizely.com/signup/) and click **Start Free Trial**.
+  </Step>
+  <Step title="Enter Your Details" icon="user">
+    Provide your email, company name, and password. Verify your email via the confirmation link sent to your inbox.
+  </Step>
+  <Step title="Complete Onboarding" icon="check-circle">
+    Answer a few questions about your use case (e.g., content management or A/B testing). Optimizely auto-configures your workspace.
+  </Step>
+</Steps>
+
+## Initial Dashboard Setup
+
+After login, customize your dashboard for efficient workflows.
+
+<Columns cols={2}>
+  <Card title="Connect Data Sources" icon="database" href="#">
+    Link your website or app using the provided snippet.
+  </Card>
+  <Card title="Invite Team Members" icon="users" href="#">
+    Add collaborators with role-based access (admin, editor, viewer).
+  </Card>
+</Columns>
+
+<Tabs>
+  <Tab title="JavaScript Snippet" icon="code">
+    Add this to your site's `<head>` tag:
+
+    <CodeGroup tabs="JavaScript">
+```javascript
+window.optimizely = window.optimizely || [];
+window.optimizely.push(['activate', 'YOUR_PROJECT_ID']);
+```
+    </CodeGroup>
+  </Tab>
+  <Tab title="React Integration" icon="react">
+    Install and initialize the SDK:
+
+    <CodeGroup tabs="npm,yarn">
+```bash
+npm install @optimizely/optimizely-sdk
+```
+
+```bash
+yarn add @optimizely/optimizely-sdk
+```
+    </CodeGroup>
+
+````jsx
+import optimizelySDK from '@optimizely/optimizely-sdk';
+
+const optimizelyClient = optimizelySDK.createInstance({
+  sdkKey: 'YOUR_SDK_KEY',
+});
+````
+  </Tab>
+</Tabs>
+
+## Launch Your First Experiment
+
+Create a simple A/B test to optimize your homepage headline.
+
+<Steps>
+  <Step title="Create New Experiment" icon="zap">
+    From the dashboard, select **Experiments** > **Create New**. Choose **Web A/B Test**.
+  </Step>
+  <Step title="Define Variations" icon="settings">
+    Set your URL (`https://your-site.com/homepage`), add Variation B with new headline: "Unlock Your Potential Today".
+  </Step>
+  <Step title="Set Goals & Launch" icon="rocket">
+    Add a goal (e.g., click on CTA button). Review and click **Launch Experiment**.
+  </Step>
+</Steps>
+
+```mermaid
+graph TD
+    A[Sign Up] --> B[Dashboard Setup]
+    B --> C[Create Experiment]
+    C --> D[Launch & Monitor]
+    D --> E[Analyze Results]
+```
+
+<Expandable title="Troubleshooting Common Issues" default-open="false">
+  - **Snippet not loading?** Check console for `{`optimizely`} errors and ensure `YOUR_PROJECT_ID` is correct.
+  - **Low traffic?** Start with high-traffic pages like landing pages.
+  - **Need help?** Contact support via the dashboard chat.
+</Expandable>
+
+<Callout kind="success">
+  Congratulations! Your first experiment is live. Monitor results in real-time and iterate based on data.
+</Callout>

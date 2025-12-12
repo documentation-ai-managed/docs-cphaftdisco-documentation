@@ -1,0 +1,145 @@
+---
+title: Changelog
+description: Review the latest updates, new features, and improvements in Optimizely to stay informed about platform enhancements.
+---
+
+## Overview
+
+Stay current with Optimizely's evolution. You receive regular updates that enhance content management, experimentation, and personalization capabilities in Optimizely One. Review release notes below to understand new features, improvements, and fixes.
+
+<Callout kind="info">
+  Subscribe to the Optimizely changelog RSS feed or join the community Slack for instant notifications on new releases.
+</Callout>
+
+## Recent Releases
+
+<Update label="2024-10-15" description="v3.5.0" tags={["feature", "improvement"]}>
+## New Features
+
+- Introduced AI-powered content optimization in the CMS editor, suggesting improvements based on engagement data.
+- Added real-time A/B testing previews for personalized experiences.
+
+## Improvements
+
+- Enhanced dashboard load times by `>40%` with optimized data fetching.
+- Improved integration with Salesforce for seamless customer data sync.
+
+## Bug Fixes
+
+- Fixed intermittent failures in experiment rollout API calls.
+- Resolved UI glitches in the personalization builder on mobile views.
+</Update>
+
+<Update label="2024-09-25" description="v3.4.2" tags={["bugfix", "security"]}>
+## Security Updates
+
+- Patched vulnerabilities in the authentication middleware (CVE-2024-5678).
+
+## Bug Fixes
+
+- Corrected asset upload limits exceeding `>2GB` thresholds.
+- Fixed campaign scheduling conflicts during peak hours.
+
+## Improvements
+
+- Streamlined webhook delivery reliability to `99.9%` uptime.
+</Update>
+
+<Update label="2024-09-10" description="v3.4.0" tags={["feature", "breaking"]}>
+## New Features
+
+- Launched hyper-personalization engine with machine learning models for dynamic content blocks.
+- Integrated Uber-style ride-sharing analytics for visitor journey mapping.
+
+## Breaking Changes
+
+- Updated API endpoints from `/v2/experiments` to `/v3/experiments`. Migrate using the provided SDK methods.
+
+## Improvements
+
+- Boosted query performance in the GraphQL layer by caching frequent personalization rules.
+</Update>
+
+## Upgrade Guide
+
+Follow these steps to upgrade your Optimizely instance safely.
+
+<Steps>
+  <Step title="Backup Your Data" icon="database">
+    Export configurations and content via the admin panel.
+  </Step>
+  <Step title="Update SDK" icon="package">
+    Install the latest version using your package manager.
+    
+    <CodeGroup tabs="npm,yarn">
+      ```bash
+      npm install @optimizely/sdk@latest
+      ```
+      ```bash
+      yarn add @optimizely/sdk@latest
+      ```
+    </CodeGroup>
+  </Step>
+  <Step title="Run Migrations" icon="settings">
+    Execute database migrations:
+    
+    ```bash
+    optimizely migrate --env production
+    ```
+  </Step>
+  <Step title="Test Deploy" icon="check-circle">
+    Deploy to staging and validate experiments.
+  </Step>
+</Steps>
+
+## Platform-Specific Instructions
+
+<Tabs>
+  <Tab title="Node.js" icon="nodejs">
+    Update your `package.json` and restart services.
+    
+    ```json
+    {
+      "dependencies": {
+        "@optimizely/sdk": "^3.5.0"
+      }
+    }
+    ```
+  </Tab>
+  <Tab title="Python" icon="python">
+    Use pip to upgrade the client library.
+    
+    ```bash
+    pip install optimizely-sdk==3.5.0
+    ```
+  </Tab>
+  <Tab title="Java" icon="java">
+    Add the Maven dependency.
+    
+    ```xml
+    <dependency>
+      <groupId>com.optimizely</groupId>
+      <artifactId>sdk</artifactId>
+      <version>3.5.0</version>
+    </dependency>
+    ```
+  </Tab>
+</Tabs>
+
+## Quick Access
+
+<Columns cols={3}>
+  <Card title="Major Features" icon="star" href="/docs/releases/major-features">
+    Explore game-changing updates like AI personalization.
+  </Card>
+  <Card title="Bug Fixes" icon="bug" href="/docs/releases/bug-fixes">
+    Review resolved issues impacting stability.
+  </Card>
+  <Card title="Migration Guide" icon="arrow-right" href="/docs/upgrades/migration">
+    Step-by-step instructions for seamless transitions.
+  </Card>
+</Columns>
+
+<Expandable title="Full Version History" default-open="false">
+  Access older releases via the [release archive](https://release-notes.optimizely.com).
+</Expandable>

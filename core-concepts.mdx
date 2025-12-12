@@ -1,0 +1,143 @@
+---
+title: Core Concepts and Features
+description: Understand the foundational elements of Optimizely, including content management, experimentation, and personalization capabilities.
+---
+
+## Overview
+
+Optimizely empowers you to manage content, run experiments, and deliver personalized experiences at scale. Unlock your digital potential with tools for content management, A/B testing, and AI-powered personalization. These core concepts form the foundation of Optimizely One, the AI-accelerated operating system for marketing teams.
+
+<Columns cols={3}>
+  <Card title="Content Management" icon="file-text" href="/docs/content">
+    Create, edit, and publish content efficiently across channels.
+  </Card>
+  <Card title="Experimentation" icon="zap" href="/docs/experiments">
+    Test variations to optimize user engagement and conversions.
+  </Card>
+  <Card title="Personalization" icon="target" href="/docs/personalization">
+    Deliver tailored experiences using AI insights.
+  </Card>
+</Columns>
+
+## Content Management Tools
+
+Optimizely's content management system lets you build dynamic pages without coding expertise. Use the visual editor to drag-and-drop blocks, manage assets, and schedule releases.
+
+<Steps>
+  <Step title="Create Content" icon="plus">
+    Log in to the dashboard and select **New Page**.
+
+    ```javascript
+    // Initialize Optimizely CMS SDK
+    import { OptimizelyCMS } from '@optimizely/cms-sdk';
+
+    const cms = new OptimizelyCMS({ projectId: 'your-project-id' });
+    ```
+  </Step>
+  <Step title="Edit and Preview" icon="edit-3">
+    Add components like text, images, and forms. Preview changes in real-time.
+  </Step>
+  <Step title="Publish" icon="upload-cloud">
+    Review and deploy to production with one click.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Enable version control to track changes and roll back if needed.
+</Callout>
+
+## A/B Testing and Experimentation
+
+Run A/B tests to compare page variations and measure performance. Optimizely automatically allocates traffic and analyzes results using statistical significance.
+
+<Tabs>
+  <Tab title="JavaScript SDK" icon="code">
+    ```javascript
+    import optimizelySDK from '@optimizely/optimizely-sdk';
+
+    const optimizelyClient = optimizelySDK.createInstance({
+      clientKey: 'your-client-key',
+      datafile: datafile
+    });
+
+    if (optimizelyClient.isFeatureEnabled('new-checkout-flow', userId)) {
+      // Show variation A
+      renderNewCheckout();
+    } else {
+      // Show control
+      renderStandardCheckout();
+    }
+    ```
+  </Tab>
+  <Tab title="Python" icon="python">
+    ```python
+    from optimizely import Optimizely
+
+    optimizely_client = Optimizely(
+        datafile='path/to/datafile.json',
+        client_key='your-client-key'
+    )
+
+    if optimizely_client.is_feature_enabled('new-checkout-flow', user_id):
+        # Show variation A
+        render_new_checkout()
+    else:
+        # Show control
+        render_standard_checkout()
+    ```
+  </Tab>
+</Tabs>
+
+| Metric          | Description                          | Goal Example     |
+|-----------------|--------------------------------------|------------------|
+| Conversion Rate | Percentage of visitors completing action | `>5%`           |
+| Bounce Rate     | Percentage leaving without interaction | `<30%`          |
+| Revenue per User| Average earnings per session         | `$10+`          |
+
+## AI-Powered Personalization
+
+Leverage AI to segment audiences and deliver hyper-personalized content. Optimizely analyzes user behavior to recommend the best experience in real-time.
+
+<CodeGroup tabs="JavaScript,REST API">
+  ```javascript
+  // Fetch personalized content
+  const response = await fetch('https://api.optimizely.com/v2/personalize', {
+    headers: {
+      'Authorization': `Bearer ${YOUR_API_KEY}`,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      visitorId: 'user-123',
+      attributes: { location: 'US', loyalty: 'gold' }
+    })
+  });
+  const content = await response.json();
+  ```
+  ```http
+  POST https://api.optimizely.com/v2/personalize
+  Authorization: Bearer YOUR_API_KEY
+  Content-Type: application/json
+
+  {
+    "visitorId": "user-123",
+    "attributes": {
+      "location": "US",
+      "loyalty": "gold"
+    }
+  }
+  ```
+</CodeGroup>
+
+```mermaid
+graph TD
+    A[Visitor Arrives] --> B[AI Analyzes Behavior]
+    B --> C[Selects Experience]
+    C --> D[Delivers Content]
+    D --> E[Measures Engagement]
+```
+
+<Callout kind="success">
+  Start with broad segments and refine using AI insights for optimal results.
+</Callout>
+
+These features integrate seamlessly, allowing you to manage content, test ideas, and personalize at scale for over 9,000 brands worldwide.
